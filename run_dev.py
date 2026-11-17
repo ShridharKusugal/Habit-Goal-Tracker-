@@ -24,6 +24,7 @@ def main():
 
     # 2. Start FastAPI Backend
     print("\n[2/3] Starting FastAPI Backend on http://127.0.0.1:8000 ...")
+    app_dir = os.path.join(SERVER_DIR, "app")
     backend_proc = subprocess.Popen(
         [
             sys.executable,
@@ -37,6 +38,8 @@ def main():
             "--app-dir",
             SERVER_DIR,
             "--reload",
+            "--reload-dir",
+            app_dir,
         ]
     )
 
@@ -77,3 +80,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

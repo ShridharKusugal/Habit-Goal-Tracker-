@@ -6,9 +6,9 @@ import {
   TrendingUp, 
   Plus, 
   Flame, 
-  Award,
   Sparkles,
-  X
+  X,
+  Target
 } from 'lucide-react';
 
 export default function Sidebar({ 
@@ -33,11 +33,14 @@ export default function Sidebar({
       <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <div className="brand-icon-wrapper">
-            <Flame size={24} />
+            <Flame size={22} fill="#ffffff" />
           </div>
           <div className="brand-text">
-            <h1>HabitFlow</h1>
-            <span>Track & Transform</span>
+            <h1>
+              HabitFlow
+              <span className="brand-badge">SaaS</span>
+            </h1>
+            <span>Daily Goal & Streak Engine</span>
           </div>
           {isOpen && (
             <button 
@@ -51,6 +54,7 @@ export default function Sidebar({
           )}
         </div>
 
+        {/* Navigation Links */}
         <nav className="sidebar-nav">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -71,12 +75,12 @@ export default function Sidebar({
           })}
         </nav>
 
+        {/* Bottom CTA Widget */}
         <div className="sidebar-cta">
-          {/* Daily Progress Widget */}
           <div className="sidebar-progress-widget">
             <div className="progress-widget-header">
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                <Sparkles size={14} color="#6366f1" /> Today's Progress
+                <Sparkles size={14} color="var(--primary)" /> Daily Goal
               </span>
               <span className="progress-widget-rate">{completionPct}%</span>
             </div>
@@ -86,8 +90,15 @@ export default function Sidebar({
                 style={{ width: `${completionPct}%` }}
               />
             </div>
-            <div style={{ marginTop: '0.5rem', display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-dim)' }}>
-              <span>{dailyProgress?.completed_today || 0} completed</span>
+            <div style={{ 
+              marginTop: '0.6rem', 
+              display: 'flex', 
+              justifyContent: 'space-between', 
+              fontSize: '0.75rem', 
+              color: 'var(--text-muted)',
+              fontWeight: 500
+            }}>
+              <span>{dailyProgress?.completed_today || 0} done</span>
               <span>{dailyProgress?.pending || 0} left</span>
             </div>
           </div>

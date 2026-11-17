@@ -75,8 +75,19 @@ export default function HabitModal({
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Sparkles size={20} color="var(--primary)" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            <div style={{
+              width: '32px',
+              height: '32px',
+              borderRadius: 'var(--radius-sm)',
+              backgroundColor: 'var(--primary-subtle)',
+              color: 'var(--primary)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              <Sparkles size={18} />
+            </div>
             <h3>{isEditing ? 'Edit Habit' : 'Create New Habit'}</h3>
           </div>
           <button className="btn-icon" onClick={onClose} aria-label="Close modal">
@@ -91,10 +102,11 @@ export default function HabitModal({
                 display: 'flex', 
                 alignItems: 'center', 
                 gap: '0.5rem', 
-                padding: '0.6rem 0.9rem', 
+                padding: '0.65rem 0.95rem', 
                 borderRadius: 'var(--radius-md)', 
                 backgroundColor: 'var(--danger-subtle)', 
                 color: 'var(--danger)',
+                border: '1px solid var(--danger-border)',
                 fontSize: '0.85rem'
               }}>
                 <AlertCircle size={16} />
@@ -104,13 +116,13 @@ export default function HabitModal({
 
             <div className="form-group">
               <label className="form-label" htmlFor="habit-name">
-                Habit Name <span style={{ color: 'var(--danger)' }}>*</span>
+                Habit Title <span style={{ color: 'var(--danger)' }}>*</span>
               </label>
               <input
                 id="habit-name"
                 type="text"
                 className="form-input"
-                placeholder="e.g. Read 20 pages, 30-min Jog, Drink 2L Water"
+                placeholder="e.g. 30-Minute Brisk Walk, Read 20 Pages, Daily Meditation"
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
@@ -128,7 +140,7 @@ export default function HabitModal({
               <textarea
                 id="habit-desc"
                 className="form-textarea"
-                placeholder="Why is this habit important? Add instructions or cues..."
+                placeholder="Specify your motivation, triggers, or ideal time of day..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
@@ -179,10 +191,10 @@ export default function HabitModal({
                   id="habit-active"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  style={{ width: '18px', height: '18px', accentColor: 'var(--primary)' }}
+                  style={{ width: '18px', height: '18px', accentColor: 'var(--primary)', cursor: 'pointer' }}
                 />
                 <label htmlFor="habit-active" className="form-label" style={{ cursor: 'pointer', margin: 0 }}>
-                  Active Habit (shows in daily tracking checklist)
+                  Active Habit (shows in today's active tracking checklist)
                 </label>
               </div>
             )}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, TrendingUp } from 'lucide-react';
+import { BarChart3 } from 'lucide-react';
 
 export default function WeeklyChart({ weeklyProgress }) {
   if (!weeklyProgress || !weeklyProgress.days) {
@@ -10,21 +10,21 @@ export default function WeeklyChart({ weeklyProgress }) {
 
   return (
     <div className="card weekly-chart-card">
-      <div className="section-header" style={{ marginBottom: '0.75rem' }}>
+      <div className="section-header" style={{ marginBottom: '0.85rem' }}>
         <div>
           <h3 className="section-title">
             <BarChart3 size={20} color="var(--primary)" />
             <span>Weekly Progress Overview</span>
           </h3>
           <p className="section-subtitle">
-            7-day habit completion consistency and daily breakdown
+            7-day completion consistency and daily breakdown
           </p>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div style={{ textAlign: 'right' }}>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Avg Completion Rate</span>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--success)' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>7-Day Average</span>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--success-dark)' }}>
               {weeklyProgress.average_completion_rate}%
             </div>
           </div>
@@ -40,11 +40,11 @@ export default function WeeklyChart({ weeklyProgress }) {
             <div 
               key={day.date} 
               className={`week-day-col ${isToday ? 'is-today' : ''}`}
-              title={`${day.date}: ${day.completed_count}/${day.total_habits} habits completed (${day.completion_percentage}%)`}
+              title={`${day.date} (${day.day_name}): ${day.completed_count}/${day.total_habits} habits completed (${day.completion_percentage}%)`}
             >
               <span className="week-day-name">{day.day_name}</span>
 
-              {/* Bar track */}
+              {/* Vertical Bar Track */}
               <div className="week-day-bar-track">
                 <div 
                   className="week-day-bar-fill" 

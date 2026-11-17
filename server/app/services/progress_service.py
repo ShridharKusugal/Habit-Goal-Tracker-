@@ -231,3 +231,4 @@ def get_calendar_history(
         days=days_result,
         total_completions_in_period=total_comps,
     )
+

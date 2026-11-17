@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Calendar as CalendarIcon, CheckCircle2, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar as CalendarIcon, CheckCircle2, XCircle } from 'lucide-react';
 
-export default function CalendarView({ historyData, habits, onToggleComplete }) {
+export default function CalendarView({ historyData, habits }) {
   const [selectedDay, setSelectedDay] = useState(null);
 
   if (!historyData || !historyData.days) {
@@ -34,27 +34,29 @@ export default function CalendarView({ historyData, habits, onToggleComplete }) 
             <span>Habit Activity & Consistency Matrix</span>
           </h3>
           <p className="section-subtitle">
-            Visual activity calendar showing daily completion rates
+            Visual activity calendar showing daily completion rates and consistency scores
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Legend:</span>
-          <span className="badge level-0" style={{ fontSize: '0.7rem' }}>0%</span>
-          <span className="badge level-1" style={{ fontSize: '0.7rem' }}>&lt;40%</span>
-          <span className="badge level-2" style={{ fontSize: '0.7rem' }}>&lt;70%</span>
-          <span className="badge level-3" style={{ fontSize: '0.7rem' }}>&lt;100%</span>
-          <span className="badge level-4" style={{ fontSize: '0.7rem' }}>100%</span>
+        {/* Legend */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>Legend:</span>
+          <span className="badge level-0" style={{ fontSize: '0.72rem', border: '1px solid var(--border-subtle)' }}>0%</span>
+          <span className="badge level-1" style={{ fontSize: '0.72rem' }}>&lt;40%</span>
+          <span className="badge level-2" style={{ fontSize: '0.72rem' }}>&lt;70%</span>
+          <span className="badge level-3" style={{ fontSize: '0.72rem' }}>&lt;100%</span>
+          <span className="badge level-4" style={{ fontSize: '0.72rem' }}>100%</span>
         </div>
       </div>
 
-      {/* Calendar Grid */}
+      {/* Grid Headers */}
       <div className="calendar-grid-header">
         {dayOfWeekHeaders.map((d) => (
           <div key={d}>{d}</div>
         ))}
       </div>
 
+      {/* Grid Days */}
       <div className="calendar-grid-days">
         {days.map((dayItem) => {
           const isSelected = currentSelected?.date === dayItem.date;
@@ -69,7 +71,7 @@ export default function CalendarView({ historyData, habits, onToggleComplete }) 
               title={`${dayItem.date}: ${dayItem.completed_count}/${dayItem.total_active} completed (${dayItem.percentage}%)`}
             >
               <span>{dayNumber}</span>
-              <span style={{ fontSize: '0.65rem', opacity: 0.85 }}>
+              <span style={{ fontSize: '0.65rem', opacity: 0.9, fontWeight: 700 }}>
                 {dayItem.completed_count > 0 ? `${dayItem.percentage}%` : '-'}
               </span>
             </div>
@@ -77,17 +79,17 @@ export default function CalendarView({ historyData, habits, onToggleComplete }) 
         })}
       </div>
 
-      {/* Selected Day Details Inspector */}
+      {/* Selected Day Inspector */}
       {currentSelected && (
         <div style={{ 
-          marginTop: '1.5rem', 
-          padding: '1.25rem', 
-          backgroundColor: 'var(--bg-surface-subtle)', 
-          borderRadius: 'var(--radius-md)',
+          marginTop: '1.75rem', 
+          padding: '1.4rem', 
+          backgroundColor: '#f8fafc', 
+          borderRadius: 'var(--radius-lg)',
           border: '1px solid var(--border-subtle)'
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.15rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main)' }}>
               Activity Record for {new Date(currentSelected.date + 'T00:00:00').toLocaleDateString('en-US', {
                 weekday: 'long',
                 month: 'long',
@@ -95,12 +97,12 @@ export default function CalendarView({ historyData, habits, onToggleComplete }) 
                 year: 'numeric'
               })}
             </h4>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span className="badge badge-productivity">
                 {currentSelected.completed_count} / {currentSelected.total_active} Completed
               </span>
               <span className="badge badge-health">
-                {currentSelected.percentage}% Rate
+                {currentSelected.percentage}% Completion
               </span>
             </div>
           </div>
@@ -115,15 +117,16 @@ export default function CalendarView({ historyData, habits, onToggleComplete }) 
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '0.75rem 1rem',
-                    backgroundColor: 'var(--bg-surface)',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--border-subtle)'
+                    padding: '0.85rem 1rem',
+                    backgroundColor: '#ffffff',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid var(--border-subtle)',
+                    boxShadow: 'var(--shadow-xs)'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     {wasCompleted ? (
-                      <CheckCircle2 size={18} color="var(--success)" />
+                      <CheckCircle2 size={18} color="var(--success-dark)" />
                     ) : (
                       <XCircle size={18} color="var(--text-dim)" />
                     )}
@@ -136,8 +139,8 @@ export default function CalendarView({ historyData, habits, onToggleComplete }) 
                     </span>
                   </div>
 
-                  <span className={`badge ${wasCompleted ? 'badge-health' : 'badge-general'}`} style={{ fontSize: '0.7rem' }}>
-                    {wasCompleted ? 'Done' : 'Missed'}
+                  <span className={`badge ${wasCompleted ? 'badge-health' : 'badge-general'}`} style={{ fontSize: '0.72rem' }}>
+                    {wasCompleted ? 'Completed' : 'Missed'}
                   </span>
                 </div>
               );

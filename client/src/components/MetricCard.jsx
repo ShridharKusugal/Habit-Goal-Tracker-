@@ -5,8 +5,8 @@ export default function MetricCard({
   value, 
   subtitle, 
   icon: Icon, 
-  iconBg = 'rgba(99, 102, 241, 0.15)', 
-  iconColor = '#6366f1',
+  iconBg = '#eef2ff', 
+  iconColor = '#4f46e5',
   progress = null,
   progressColor = 'primary',
   badgeText = null
@@ -26,7 +26,7 @@ export default function MetricCard({
       <div className="metric-value-row">
         <span className="metric-value">{value}</span>
         {badgeText && (
-          <span className="badge badge-productivity" style={{ fontSize: '0.75rem' }}>
+          <span className="badge badge-productivity" style={{ fontSize: '0.75rem', padding: '0.2rem 0.55rem' }}>
             {badgeText}
           </span>
         )}

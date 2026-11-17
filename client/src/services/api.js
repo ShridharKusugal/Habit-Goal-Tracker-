@@ -80,3 +80,4 @@ export const habitApi = {
 };
 
 export default api;
+

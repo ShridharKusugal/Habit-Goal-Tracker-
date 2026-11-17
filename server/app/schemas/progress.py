@@ -76,3 +76,4 @@ class HistoryResponse(BaseModel):
     end_date: str
     days: List[CalendarDayHistory]
     total_completions_in_period: int
+

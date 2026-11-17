@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Search, Calendar as CalendarIcon, Plus } from 'lucide-react';
+import { Menu, Search, Calendar as CalendarIcon, Plus, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 
 export default function Header({ 
   onToggleSidebar, 
@@ -9,8 +9,27 @@ export default function Header({
   targetDate,
   setTargetDate
 }) {
-  const formattedDate = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
+  const todayStr = new Date().toISOString().split('T')[0];
+  const isToday = targetDate === todayStr;
+
+  const handlePrevDay = () => {
+    const current = new Date(targetDate + 'T00:00:00');
+    current.setDate(current.getDate() - 1);
+    setTargetDate(current.toISOString().split('T')[0]);
+  };
+
+  const handleNextDay = () => {
+    const current = new Date(targetDate + 'T00:00:00');
+    current.setDate(current.getDate() + 1);
+    setTargetDate(current.toISOString().split('T')[0]);
+  };
+
+  const handleResetToday = () => {
+    setTargetDate(todayStr);
+  };
+
+  const formattedDate = new Date(targetDate + 'T00:00:00').toLocaleDateString('en-US', {
+    weekday: 'short',
     month: 'short',
     day: 'numeric',
     year: 'numeric'
@@ -27,22 +46,56 @@ export default function Header({
           <Menu size={22} />
         </button>
 
-        <div className="date-badge">
-          <CalendarIcon size={16} color="var(--primary)" />
-          <span>{formattedDate}</span>
+        {/* Interactive Date Stepper */}
+        <div className="date-navigator">
+          <button 
+            className="date-nav-btn" 
+            onClick={handlePrevDay} 
+            title="Previous Day"
+            aria-label="Previous Day"
+          >
+            <ChevronLeft size={16} />
+          </button>
+
+          <div className="date-nav-current">
+            <CalendarIcon size={15} color="var(--primary)" />
+            <span>{isToday ? `Today (${formattedDate})` : formattedDate}</span>
+          </div>
+
+          <button 
+            className="date-nav-btn" 
+            onClick={handleNextDay} 
+            title="Next Day"
+            aria-label="Next Day"
+          >
+            <ChevronRight size={16} />
+          </button>
+
+          {!isToday && (
+            <button
+              onClick={handleResetToday}
+              className="btn btn-secondary btn-sm"
+              style={{ padding: '0.2rem 0.5rem', fontSize: '0.72rem', borderRadius: '9999px', marginLeft: '0.25rem' }}
+              title="Jump back to today"
+            >
+              <RotateCcw size={11} /> Today
+            </button>
+          )}
         </div>
       </div>
 
+      {/* Global Search */}
       <div className="header-search">
         <Search size={16} className="search-icon" />
         <input 
           type="text" 
-          placeholder="Search habits by name or keyword..."
+          placeholder="Search habits or keywords..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
       </div>
 
+      {/* Header Actions */}
       <div className="header-actions">
         <button 
           className="btn btn-primary btn-sm"

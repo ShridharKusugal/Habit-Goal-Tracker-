@@ -39,3 +39,4 @@ def init_db():
     """Create all database tables."""
     import app.models  # Ensure all models are registered
     Base.metadata.create_all(bind=engine)
+

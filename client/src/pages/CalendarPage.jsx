@@ -34,3 +34,4 @@ export default function CalendarPage({ historyData, habits, onToggleComplete }) 
     </div>
   );
 }
+

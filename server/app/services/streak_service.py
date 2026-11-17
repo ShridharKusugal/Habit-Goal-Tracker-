@@ -90,3 +90,4 @@ def calculate_overall_streaks(all_completion_dates: List[str], reference_date: d
     """
     unique_dates = list(set(all_completion_dates))
     return calculate_habit_streaks(unique_dates, reference_date)
+

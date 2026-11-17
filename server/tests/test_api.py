@@ -213,3 +213,4 @@ def test_404_handling(client):
 
     res = client.delete("/api/habits/999999")
     assert res.status_code == 404
+

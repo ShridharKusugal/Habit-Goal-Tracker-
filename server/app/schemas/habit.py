@@ -59,3 +59,4 @@ class HabitResponse(HabitBase):
 
 class HabitDetailResponse(HabitResponse):
     recent_completions: List[str] = []  # List of YYYY-MM-DD dates
+

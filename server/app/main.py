@@ -50,3 +50,4 @@ def health_check():
         "database": "connected",
         "service": "habitflow-api",
     }
+
