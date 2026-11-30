@@ -1,57 +1,55 @@
 /* ==========================================================================
-   HabitFlow – World-Class Light SaaS Theme
-   Clean, Elegant, Ultra-Professional Design System
+   HabitFlow – Modern Executive Light SaaS Theme
+   Designed with Linear & Raycast Minimalist Aesthetics
    ========================================================================== */
 
 :root {
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Surfaces & Backgrounds - Clean Crisp Light Theme */
-  --bg-primary: #f8fafc;          /* Slate 50 */
-  --bg-surface: #ffffff;          /* Pure White */
+  /* Surfaces & Backgrounds */
+  --bg-primary: #f8fafc;          /* Slate 50 Neutral Base */
+  --bg-surface: #ffffff;          /* Pure White Cards */
   --bg-surface-elevated: #f1f5f9; /* Slate 100 */
   --bg-surface-subtle: #f8fafc;
-  --bg-surface-hover: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
 
-  /* Borders */
+  /* Hairline Borders */
   --border-subtle: #e2e8f0;       /* Slate 200 */
   --border-medium: #cbd5e1;       /* Slate 300 */
-  --border-focus: #4f46e5;        /* Indigo 600 */
+  --border-focus: #4f46e5;        /* Royal Indigo */
 
-  /* Text Colors */
-  --text-main: #0f172a;           /* Slate 900 */
+  /* Typography Colors */
+  --text-main: #0f172a;           /* Deep Slate 900 */
   --text-body: #334155;           /* Slate 700 */
   --text-muted: #64748b;          /* Slate 500 */
   --text-dim: #94a3b8;            /* Slate 400 */
 
-  /* Primary Brand Accent (Royal Indigo) */
-  --primary: #4f46e5;             /* Indigo 600 */
-  --primary-hover: #4338ca;       /* Indigo 700 */
+  /* Accents */
+  --primary: #4f46e5;             /* Royal Indigo */
+  --primary-hover: #4338ca;
   --primary-subtle: #eef2ff;      /* Indigo 50 */
   --primary-border: #c7d2fe;      /* Indigo 200 */
 
-  /* Success (Emerald) */
   --success: #10b981;             /* Emerald 500 */
-  --success-dark: #059669;        /* Emerald 600 */
+  --success-dark: #059669;
   --success-subtle: #ecfdf5;      /* Emerald 50 */
-  --success-border: #a7f3d0;      /* Emerald 200 */
+  --success-border: #a7f3d0;
 
-  /* Warning / Flame (Amber & Orange) */
   --warning: #f59e0b;             /* Amber 500 */
-  --warning-subtle: #fffbeb;      /* Amber 50 */
-  --warning-border: #fde68a;      /* Amber 200 */
+  --warning-subtle: #fffbeb;
+  --warning-border: #fde68a;
+
   --flame: #ea580c;               /* Orange 600 */
-  --flame-subtle: #fff7ed;        /* Orange 50 */
+  --flame-subtle: #fff7ed;
 
-  /* Danger / Rose */
   --danger: #ef4444;              /* Rose 500 */
-  --danger-hover: #dc2626;        /* Rose 600 */
-  --danger-subtle: #fef2f2;       /* Rose 50 */
-  --danger-border: #fecaca;       /* Rose 200 */
+  --danger-hover: #dc2626;
+  --danger-subtle: #fef2f2;
+  --danger-border: #fecaca;
 
-  /* Dimensions */
-  --sidebar-width: 270px;
+  /* Layout Constants */
+  --sidebar-width: 260px;
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -59,16 +57,16 @@
   --radius-xl: 20px;
   --radius-full: 9999px;
 
-  /* Shadows - Layered Professional Elevation */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --shadow-card-hover: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 6px 12px -4px rgba(15, 23, 42, 0.04);
-  --shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  /* Soft Ambient Layered Shadows */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 12px 24px -4px rgba(15, 23, 42, 0.06), 0 4px 8px -2px rgba(15, 23, 42, 0.03);
+  --shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.16);
 }
 
-/* Reset & Global */
+/* Base Styles & Reset */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -85,7 +83,6 @@ body {
   color: var(--text-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -116,7 +113,7 @@ a {
   text-decoration: none;
 }
 
-/* Custom Scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -154,12 +151,12 @@ a {
   left: 0;
   bottom: 0;
   z-index: 40;
-  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.02);
+  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.02);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sidebar-header {
-  padding: 1.5rem 1.25rem;
+  padding: 1.35rem 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -167,38 +164,25 @@ a {
 }
 
 .brand-icon-wrapper {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
   color: #ffffff;
-  position: relative;
-  overflow: hidden;
-}
-
-.brand-icon-wrapper::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 100%);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
 .brand-text h1 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.1;
   color: var(--text-main);
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .brand-badge {
@@ -213,16 +197,16 @@ a {
 }
 
 .brand-text span {
-  font-size: 0.725rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   font-weight: 500;
 }
 
 .sidebar-nav {
-  padding: 1.25rem 0.85rem;
+  padding: 1.25rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex: 1;
 }
 
@@ -234,7 +218,7 @@ a {
   border-radius: var(--radius-md);
   color: var(--text-muted);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.885rem;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
@@ -248,15 +232,15 @@ a {
 .nav-link.active {
   background-color: var(--primary-subtle);
   color: var(--primary);
-  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.08);
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.06);
 }
 
 .nav-link.active::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 20%;
-  bottom: 20%;
+  top: 22%;
+  bottom: 22%;
   width: 3.5px;
   background-color: var(--primary);
   border-radius: 0 4px 4px 0;
@@ -293,7 +277,7 @@ a {
   font-size: 0.9rem;
 }
 
-/* Main Content Wrapper */
+/* Main Content Area */
 .main-wrapper {
   flex: 1;
   margin-left: var(--sidebar-width);
@@ -302,10 +286,10 @@ a {
   min-height: 100vh;
 }
 
-/* Top Header */
+/* Top Command Header */
 .top-header {
-  height: 72px;
-  background-color: rgba(255, 255, 255, 0.9);
+  height: 68px;
+  background-color: rgba(255, 255, 255, 0.85);
   border-bottom: 1px solid var(--border-subtle);
   padding: 0 2rem;
   display: flex;
@@ -336,7 +320,7 @@ a {
   color: var(--text-main);
 }
 
-/* Date Navigator Component */
+/* Interactive Date Stepper */
 .date-navigator {
   display: flex;
   align-items: center;
@@ -374,14 +358,15 @@ a {
   padding: 0.2rem 0.6rem;
 }
 
+/* Command-Style Search */
 .header-search {
   position: relative;
-  width: 320px;
+  width: 340px;
 }
 
 .header-search input {
   width: 100%;
-  padding: 0.55rem 1rem 0.55rem 2.4rem;
+  padding: 0.525rem 2.8rem 0.525rem 2.4rem;
   border-radius: var(--radius-full);
   background-color: #f1f5f9;
   border: 1px solid transparent;
@@ -406,6 +391,21 @@ a {
   pointer-events: none;
 }
 
+.header-search-badge {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0.1rem 0.35rem;
+  pointer-events: none;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -416,13 +416,280 @@ a {
 .content-body {
   padding: 2rem;
   flex: 1;
-  max-width: 1360px;
+  max-width: 1380px;
   width: 100%;
   margin: 0 auto;
 }
 
 /* ==========================================================================
-   Buttons & UI Elements
+   Hero "Daily Momentum" Progress Banner
+   ========================================================================== */
+
+.hero-progress-banner {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.hero-progress-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4f46e5 0%, #10b981 100%);
+}
+
+.hero-progress-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hero-greeting-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background-color: var(--primary-subtle);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+}
+
+.hero-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.hero-subtitle {
+  font-size: 0.925rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  line-height: 1.5;
+}
+
+.hero-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+.hero-stat-chip-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hero-stat-chip-val {
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hero-progress-gauge {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-svg {
+  transform: rotate(-90deg);
+}
+
+.gauge-label-box {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.gauge-percentage {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: var(--font-heading);
+}
+
+.gauge-sub {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   KPI Metric Cards (Aligned 6-Column Grid)
+   ========================================================================== */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1200px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.metric-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background-color 0.25s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-medium);
+}
+
+.metric-card:hover::before {
+  background: var(--primary);
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.metric-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.metric-value {
+  font-size: 2.1rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  line-height: 1;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+}
+
+.metric-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Linear Progress Bar */
+.progress-bar-container {
+  width: 100%;
+  height: 7px;
+  background-color: #f1f5f9;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.progress-bar-fill.primary {
+  background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+}
+
+.progress-bar-fill.success {
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+}
+
+.progress-bar-fill.warning {
+  background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* ==========================================================================
+   Buttons & Micro-Interactions
    ========================================================================== */
 
 .btn {
@@ -441,7 +708,7 @@ a {
 .btn-primary {
   background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
   color: #ffffff;
-  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2), 0 4px 8px rgba(79, 70, 229, 0.15);
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2), 0 4px 8px rgba(79, 70, 229, 0.12);
 }
 
 .btn-primary:hover {
@@ -514,138 +781,7 @@ a {
   box-shadow: var(--shadow-md);
 }
 
-/* ==========================================================================
-   KPI Metric Cards
-   ========================================================================== */
-
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1.15rem;
-  margin-bottom: 2rem;
-}
-
-@media (max-width: 1200px) {
-  .metrics-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .metrics-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.metric-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.35rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.metric-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: transparent;
-  transition: background-color 0.25s ease;
-}
-
-.metric-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: var(--border-medium);
-}
-
-.metric-card:hover::before {
-  background: var(--primary);
-}
-
-.metric-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.metric-title {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.metric-icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-xs);
-}
-
-.metric-value-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.metric-value {
-  font-size: 2.15rem;
-  font-weight: 800;
-  font-family: var(--font-heading);
-  line-height: 1;
-  color: var(--text-main);
-  letter-spacing: -0.03em;
-}
-
-.metric-subtitle {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-/* Progress Bar */
-.progress-bar-container {
-  width: 100%;
-  height: 8px;
-  background-color: #f1f5f9;
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  position: relative;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.progress-bar-fill.primary {
-  background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
-}
-
-.progress-bar-fill.success {
-  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
-}
-
-.progress-bar-fill.warning {
-  background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
-}
-
-/* Section Headers */
+/* Section Header */
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -670,7 +806,7 @@ a {
   margin-top: 0.2rem;
 }
 
-/* Filters & Tabs */
+/* Filter Controls */
 .filter-bar {
   display: flex;
   align-items: center;
@@ -841,7 +977,7 @@ a {
   margin-top: 0.2rem;
 }
 
-/* Category Badges with Modern Soft Tints */
+/* Category Badges with Soft Pastel Tints */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -924,7 +1060,7 @@ a {
   gap: 0.4rem;
 }
 
-/* Mini Dot Sparkline */
+/* 7-Day Sparkline Dots */
 .sparkline-dots {
   display: flex;
   align-items: center;
@@ -1024,7 +1160,7 @@ a {
 }
 
 /* ==========================================================================
-   Calendar & Heatmap View (Light Theme)
+   Calendar & Heatmap View
    ========================================================================== */
 
 .calendar-card {
@@ -1318,6 +1454,11 @@ a {
   .header-search {
     width: 220px;
   }
+
+  .hero-progress-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1327,14 +1468,6 @@ a {
 
   .content-body {
     padding: 1.25rem 1rem;
-  }
-
-  .metrics-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .weekly-grid {
-    gap: 0.4rem;
   }
 
   .header-search {

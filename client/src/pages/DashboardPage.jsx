@@ -9,11 +9,13 @@ import {
   Plus, 
   Sparkles,
   Inbox,
-  Download
+  Download,
+  Filter
 } from 'lucide-react';
 import MetricCard from '../components/MetricCard';
 import HabitCard from '../components/HabitCard';
 import WeeklyChart from '../components/WeeklyChart';
+import HeroProgress from '../components/HeroProgress';
 import { triggerConfetti } from '../utils/confetti';
 
 export default function DashboardPage({
@@ -34,7 +36,7 @@ export default function DashboardPage({
   const completionPct = dailyProgress?.completion_percentage || 0;
   const isAllCompleted = habits.length > 0 && dailyProgress?.pending === 0;
 
-  // Trigger celebratory confetti if user achieves 100% completion!
+  // Trigger celebration when all daily goals are reached
   useEffect(() => {
     if (isAllCompleted) {
       triggerConfetti(window.innerWidth / 2, window.innerHeight / 3);
@@ -67,12 +69,19 @@ export default function DashboardPage({
 
   return (
     <div>
-      {/* Top Banner KPI Grid */}
+      {/* Hero "Daily Momentum" Central Progress Banner */}
+      <HeroProgress 
+        dailyProgress={dailyProgress} 
+        totalHabits={habits.length}
+        onOpenNewModal={onOpenNewModal}
+      />
+
+      {/* KPI Metric Cards (Clean 6-Column Grid) */}
       <div className="metrics-grid">
         <MetricCard
           title="Active Habits"
           value={dailyProgress.total_active}
-          subtitle={`${Math.max(1, categories.length - 1)} categories tracking`}
+          subtitle={`${Math.max(1, categories.length - 1)} categories active`}
           icon={Target}
           iconBg="#eef2ff"
           iconColor="#4f46e5"
@@ -99,9 +108,9 @@ export default function DashboardPage({
         />
 
         <MetricCard
-          title="Daily Completion"
+          title="Daily Rate"
           value={`${completionPct}%`}
-          subtitle="Target completion rate"
+          subtitle="Overall target pace"
           icon={TrendingUp}
           iconBg="#e0f2fe"
           iconColor="#0284c7"
@@ -122,56 +131,18 @@ export default function DashboardPage({
         <MetricCard
           title="Longest Streak"
           value={`${dailyProgress.longest_overall_streak}d`}
-          subtitle="All-time personal record"
+          subtitle="All-time personal best"
           icon={Trophy}
           iconBg="#fefce8"
           iconColor="#ca8a04"
         />
       </div>
 
-      {/* 100% Completion Motivational Alert */}
-      {isAllCompleted && (
-        <div style={{
-          background: 'linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%)',
-          border: '1px solid #a7f3d0',
-          borderRadius: 'var(--radius-lg)',
-          padding: '1.25rem 1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1rem',
-          marginBottom: '2rem',
-          boxShadow: 'var(--shadow-sm)'
-        }}>
-          <div style={{
-            width: '44px',
-            height: '44px',
-            borderRadius: 'var(--radius-full)',
-            background: 'var(--success-dark)',
-            color: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            boxShadow: '0 4px 10px rgba(16, 185, 129, 0.3)'
-          }}>
-            <Sparkles size={22} />
-          </div>
-          <div style={{ flex: 1 }}>
-            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#065f46' }}>
-              All Daily Goals Accomplished Today! 🎉
-            </h4>
-            <p style={{ fontSize: '0.875rem', color: '#047857' }}>
-              You've hit 100% consistency across all routines and protected your streak flame. Keep this momentum rolling tomorrow!
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Weekly Progress Bar Chart */}
+      {/* Weekly Progress Overview Bar Chart */}
       <WeeklyChart weeklyProgress={weeklyProgress} />
 
       {/* Habits Checklist Section */}
-      <div className="section-header" style={{ marginTop: '2.25rem' }}>
+      <div className="section-header" style={{ marginTop: '2.5rem' }}>
         <div>
           <h3 className="section-title">
             <CheckCircle2 size={20} color="var(--primary)" />
@@ -182,7 +153,7 @@ export default function DashboardPage({
           </p>
         </div>
 
-        {/* Filter Controls & Export */}
+        {/* Filter Controls & CSV Export */}
         <div className="filter-bar">
           <div className="filter-tabs">
             <button

@@ -84,7 +84,7 @@ export default function Header({
         </div>
       </div>
 
-      {/* Global Search */}
+      {/* Global Command Search */}
       <div className="header-search">
         <Search size={16} className="search-icon" />
         <input 
@@ -93,6 +93,7 @@ export default function Header({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
+        <span className="header-search-badge">⌘K</span>
       </div>
 
       {/* Header Actions */}
