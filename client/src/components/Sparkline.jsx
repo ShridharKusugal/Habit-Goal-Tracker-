@@ -40,3 +40,4 @@ export default function Sparkline({ recentCompletions = [], totalCompletions = 0
     </div>
   );
 }
+

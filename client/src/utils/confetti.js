@@ -74,3 +74,4 @@ export function triggerConfetti(originX = window.innerWidth / 2, originY = windo
 
   update();
 }
+
