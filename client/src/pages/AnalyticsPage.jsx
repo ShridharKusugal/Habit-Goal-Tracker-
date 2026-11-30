@@ -26,11 +26,11 @@ export default function AnalyticsPage({ streakStats, habits }) {
   });
 
   const getStreakTier = (days) => {
-    if (days >= 30) return { label: 'Legendary', color: '#7c3aed', bg: '#f5f3ff' };
-    if (days >= 14) return { label: 'Master', color: '#ea580c', bg: '#fff7ed' };
-    if (days >= 7) return { label: 'Consistent', color: '#059669', bg: '#ecfdf5' };
-    if (days >= 3) return { label: 'Momentum', color: '#0284c7', bg: '#e0f2fe' };
-    return { label: 'Starting', color: '#64748b', bg: '#f1f5f9' };
+    if (days >= 30) return { label: 'Legendary', color: '#c084fc', bg: 'rgba(192, 132, 252, 0.15)' };
+    if (days >= 14) return { label: 'Master', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' };
+    if (days >= 7) return { label: 'Consistent', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)' };
+    if (days >= 3) return { label: 'Momentum', color: '#00f2fe', bg: 'rgba(0, 242, 254, 0.15)' };
+    return { label: 'Starting', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.12)' };
   };
 
   return (
@@ -55,8 +55,8 @@ export default function AnalyticsPage({ streakStats, habits }) {
         marginBottom: '2rem'
       }}>
         <div className="card" style={{
-          background: 'linear-gradient(135deg, #fff7ed 0%, #ffffff 100%)',
-          border: '1px solid #fed7aa',
+          background: 'linear-gradient(135deg, rgba(244, 63, 94, 0.08) 0%, rgba(13, 17, 36, 0.8) 100%)',
+          border: '1px solid rgba(244, 63, 94, 0.3)',
           display: 'flex',
           alignItems: 'center',
           gap: '1.25rem'
@@ -65,30 +65,31 @@ export default function AnalyticsPage({ streakStats, habits }) {
             width: '56px',
             height: '56px',
             borderRadius: 'var(--radius-lg)',
-            backgroundColor: '#ffedd5',
+            backgroundColor: 'rgba(244, 63, 94, 0.15)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#ea580c'
+            color: '#f43f5e',
+            boxShadow: '0 0 15px rgba(244, 63, 94, 0.3)'
           }}>
-            <Flame size={32} fill="#ea580c" />
+            <Flame size={32} fill="#f43f5e" />
           </div>
           <div>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Current Active Streak
             </span>
-            <div style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.1 }}>
               {current_overall_streak} Days
             </div>
-            <span style={{ fontSize: '0.8rem', color: '#ea580c', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.8rem', color: '#f43f5e', fontWeight: 600 }}>
               Tier: {getStreakTier(current_overall_streak).label} Flame 🔥
             </span>
           </div>
         </div>
 
         <div className="card" style={{
-          background: 'linear-gradient(135deg, #fefce8 0%, #ffffff 100%)',
-          border: '1px solid #fef08a',
+          background: 'linear-gradient(135deg, rgba(234, 179, 8, 0.08) 0%, rgba(13, 17, 36, 0.8) 100%)',
+          border: '1px solid rgba(234, 179, 8, 0.3)',
           display: 'flex',
           alignItems: 'center',
           gap: '1.25rem'
@@ -97,11 +98,12 @@ export default function AnalyticsPage({ streakStats, habits }) {
             width: '56px',
             height: '56px',
             borderRadius: 'var(--radius-lg)',
-            backgroundColor: '#fef9c3',
+            backgroundColor: 'rgba(234, 179, 8, 0.15)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#ca8a04'
+            color: '#eab308',
+            boxShadow: '0 0 15px rgba(234, 179, 8, 0.3)'
           }}>
             <Trophy size={32} />
           </div>
@@ -109,10 +111,10 @@ export default function AnalyticsPage({ streakStats, habits }) {
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Longest All-Time Streak
             </span>
-            <div style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.1 }}>
               {longest_overall_streak} Days
             </div>
-            <span style={{ fontSize: '0.8rem', color: '#ca8a04', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.8rem', color: '#eab308', fontWeight: 600 }}>
               Your benchmark of continuous excellence
             </span>
           </div>
@@ -140,7 +142,7 @@ export default function AnalyticsPage({ streakStats, habits }) {
                     justifyContent: 'space-between',
                     padding: '0.9rem 1.1rem',
                     borderRadius: 'var(--radius-md)',
-                    backgroundColor: '#ffffff',
+                    backgroundColor: 'rgba(13, 17, 36, 0.75)',
                     border: '1px solid var(--border-subtle)',
                     boxShadow: 'var(--shadow-xs)'
                   }}
@@ -150,8 +152,8 @@ export default function AnalyticsPage({ streakStats, habits }) {
                       width: '26px',
                       height: '26px',
                       borderRadius: 'var(--radius-full)',
-                      backgroundColor: index === 0 ? '#fef3c7' : index === 1 ? '#f1f5f9' : index === 2 ? '#ffedd5' : '#f8fafc',
-                      color: index === 0 ? '#d97706' : index === 1 ? '#475569' : index === 2 ? '#ea580c' : 'var(--text-dim)',
+                      backgroundColor: index === 0 ? 'rgba(245, 158, 11, 0.2)' : index === 1 ? 'rgba(148, 163, 184, 0.2)' : index === 2 ? 'rgba(244, 63, 94, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+                      color: index === 0 ? '#f59e0b' : index === 1 ? '#94a3b8' : index === 2 ? '#f43f5e' : 'var(--text-dim)',
                       border: index < 3 ? '1px solid currentColor' : '1px solid var(--border-subtle)',
                       display: 'flex',
                       alignItems: 'center',
@@ -162,7 +164,7 @@ export default function AnalyticsPage({ streakStats, habits }) {
                       {index + 1}
                     </span>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.925rem', color: 'var(--text-main)' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.925rem', color: '#ffffff' }}>
                         {habit.habit_name}
                       </div>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -173,7 +175,7 @@ export default function AnalyticsPage({ streakStats, habits }) {
 
                   <div style={{ textAlign: 'right' }}>
                     <div className="streak-pill" style={{ fontSize: '0.8rem' }}>
-                      <Flame size={14} fill="#ea580c" color="#ea580c" />
+                      <Flame size={14} fill="var(--neon-amber)" color="var(--neon-amber)" />
                       <span>{habit.current_streak}d</span>
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: '0.2rem' }}>
@@ -201,7 +203,7 @@ export default function AnalyticsPage({ streakStats, habits }) {
               return (
                 <div key={catName} style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{catName}</span>
+                    <span style={{ fontWeight: 700, color: '#ffffff' }}>{catName}</span>
                     <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
                       {stats.count} habit(s) · {stats.completions} completions
                     </span>
@@ -218,13 +220,13 @@ export default function AnalyticsPage({ streakStats, habits }) {
             marginTop: '1.75rem',
             padding: '1.15rem',
             borderRadius: 'var(--radius-md)',
-            backgroundColor: '#f8fafc',
-            border: '1px solid var(--border-subtle)',
+            backgroundColor: 'rgba(0, 242, 254, 0.04)',
+            border: '1px solid rgba(0, 242, 254, 0.2)',
             fontSize: '0.825rem',
             color: 'var(--text-body)'
           }}>
-            <strong style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
-              <ShieldCheck size={16} color="var(--primary)" /> Consistency Psychology
+            <strong style={{ color: 'var(--neon-cyan)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
+              <ShieldCheck size={16} color="var(--neon-cyan)" /> Consistency Psychology
             </strong>
             Scientific habit literature confirms that routines become automatic within 21 to 66 days. Keep your daily score above 80% to lock habits into your autonomic workflow!
           </div>

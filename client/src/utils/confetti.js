@@ -1,4 +1,4 @@
-// High-performance canvas confetti celebration effect
+// Futuristic Cyber Laser Particle Explosion Effect
 export function triggerConfetti(originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
   const canvas = document.createElement('canvas');
   canvas.style.position = 'fixed';
@@ -16,24 +16,34 @@ export function triggerConfetti(originX = window.innerWidth / 2, originY = windo
   canvas.height = window.innerHeight * dpr;
   ctx.scale(dpr, dpr);
 
-  const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#06b6d4', '#8b5cf6'];
+  const neonColors = [
+    { color: '#00f2fe', shadow: 'rgba(0, 242, 254, 0.8)' }, // Neon Cyan
+    { color: '#00ff87', shadow: 'rgba(0, 255, 135, 0.8)' }, // Matrix Emerald
+    { color: '#ec4899', shadow: 'rgba(236, 72, 153, 0.8)' }, // Cyber Pink
+    { color: '#a855f7', shadow: 'rgba(168, 85, 247, 0.8)' }, // Neon Violet
+    { color: '#ffb703', shadow: 'rgba(255, 183, 3, 0.8)' },  // Plasma Gold
+  ];
+
   const particles = [];
-  const particleCount = 45;
+  const particleCount = 55;
 
   for (let i = 0; i < particleCount; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const velocity = 4 + Math.random() * 8;
+    const velocity = 5 + Math.random() * 9;
+    const colorScheme = neonColors[Math.floor(Math.random() * neonColors.length)];
     particles.push({
       x: originX,
       y: originY,
       vx: Math.cos(angle) * velocity,
-      vy: Math.sin(angle) * velocity - 3,
-      size: 5 + Math.random() * 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.sin(angle) * velocity - 2.5,
+      size: 3 + Math.random() * 5,
+      color: colorScheme.color,
+      shadow: colorScheme.shadow,
       alpha: 1,
-      decay: 0.02 + Math.random() * 0.02,
+      decay: 0.018 + Math.random() * 0.02,
+      sparkTrail: Math.random() > 0.4,
       rotation: Math.random() * Math.PI * 2,
-      vRotation: (Math.random() - 0.5) * 0.2,
+      vRotation: (Math.random() - 0.5) * 0.25,
     });
   }
 
@@ -45,8 +55,8 @@ export function triggerConfetti(originX = window.innerWidth / 2, originY = windo
     particles.forEach((p) => {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.25; // gravity
-      p.vx *= 0.98; // drag
+      p.vy += 0.2; // slight gravity
+      p.vx *= 0.97; // air resistance
       p.alpha -= p.decay;
       p.rotation += p.vRotation;
 
@@ -56,8 +66,23 @@ export function triggerConfetti(originX = window.innerWidth / 2, originY = windo
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
         ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.shadowColor = p.shadow;
+        ctx.shadowBlur = 12;
         ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+
+        if (p.sparkTrail) {
+          // Futuristic diamond laser spark
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size * 1.6);
+          ctx.lineTo(p.size * 0.8, 0);
+          ctx.lineTo(0, p.size * 1.6);
+          ctx.lineTo(-p.size * 0.8, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // Cyber square chip
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        }
         ctx.restore();
       }
     });
@@ -74,4 +99,3 @@ export function triggerConfetti(originX = window.innerWidth / 2, originY = windo
 
   update();
 }
-

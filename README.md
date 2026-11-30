@@ -1,6 +1,8 @@
-# 🌟 HabitFlow – Habit & Daily Goal Tracker
+# 🌟 HabitFlow – Futuristic Cyber-HUD Habit & Goal Engine
 
-A modern, responsive, full-stack web application designed to help users build enduring daily habits, monitor consistency, maintain unbroken streaks, and inspect historical progress with rich visual analytics.
+A next-generation, responsive, full-stack web application designed with a high-tech **futuristic cybernetic HUD aesthetic** to help users build enduring daily routines, monitor consistency, maintain unbroken streaks, and inspect historical progress with rich visual analytics.
+
+Featuring an **interactive Web Audio synthesizer engine**, **laser particle celebration bursts**, **7-day sparkline telemetry**, and **deep void obsidian glassmorphism**.
 
 Built with a **React.js** frontend, **Python FastAPI** REST backend, and **SQLite** relational database.
 
@@ -79,13 +81,17 @@ habitflow/
 │   ├── src/
 │   │   ├── components/         # Reusable UI components
 │   │   │   ├── CalendarView.jsx    # Monthly consistency heatmap
-│   │   │   ├── HabitCard.jsx       # Interactive habit item with toggle
+│   │   │   ├── HabitCard.jsx       # Interactive habit item with toggle & sparklines
 │   │   │   ├── HabitModal.jsx      # Create & edit habit dialog
-│   │   │   ├── Header.jsx          # Top bar with date & search
+│   │   │   ├── Header.jsx          # Top bar with date, search & audio toggle
+│   │   │   ├── HeroProgress.jsx    # Circular progress gauge & daily momentum banner
 │   │   │   ├── MetricCard.jsx      # KPI statistics widget
 │   │   │   ├── Sidebar.jsx         # Navigation drawer & progress widget
 │   │   │   ├── Toast.jsx           # Notification alert snackbar
 │   │   │   └── WeeklyChart.jsx     # 7-day completion bar chart
+│   │   ├── utils/
+│   │   │   ├── audio.js            # Web Audio API futuristic sound synthesizer
+│   │   │   └── confetti.js         # Laser spark particle burst animation
 │   │   ├── hooks/
 │   │   │   └── useHabits.js        # State management, optimistic updates, API orchestration
 │   │   ├── pages/

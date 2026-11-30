@@ -38,9 +38,9 @@ export default function Sidebar({
           <div className="brand-text">
             <h1>
               HabitFlow
-              <span className="brand-badge">SaaS</span>
+              <span className="brand-badge">HUD v2.5</span>
             </h1>
-            <span>Daily Goal & Streak Engine</span>
+            <span>CYBERNETIC HABIT ENGINE</span>
           </div>
           {isOpen && (
             <button 

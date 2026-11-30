@@ -70,9 +70,9 @@ export default function HabitsPage({
                 width: '100%',
                 padding: '0.5rem 0.85rem 0.5rem 2.3rem',
                 borderRadius: 'var(--radius-md)',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
                 border: '1px solid var(--border-subtle)',
-                color: 'var(--text-main)',
+                color: '#ffffff',
                 fontSize: '0.875rem'
               }}
             />
