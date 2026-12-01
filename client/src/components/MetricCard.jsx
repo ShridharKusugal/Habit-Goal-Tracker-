@@ -5,8 +5,8 @@ export default function MetricCard({
   value, 
   subtitle, 
   icon: Icon, 
-  iconBg = 'rgba(0, 242, 254, 0.12)', 
-  iconColor = 'var(--neon-cyan)',
+  iconBg = '#eef2ff', 
+  iconColor = '#4f46e5',
   progress = null,
   progressColor = 'primary',
   badgeText = null

@@ -84,13 +84,12 @@ export default function CalendarView({ historyData, habits }) {
         <div style={{ 
           marginTop: '1.75rem', 
           padding: '1.4rem', 
-          backgroundColor: 'rgba(255, 255, 255, 0.03)', 
+          backgroundColor: '#f8fafc', 
           borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-subtle)',
-          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+          border: '1px solid var(--border-subtle)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.15rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
+            <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main)' }}>
               Activity Record for {new Date(currentSelected.date + 'T00:00:00').toLocaleDateString('en-US', {
                 weekday: 'long',
                 month: 'long',
@@ -119,7 +118,7 @@ export default function CalendarView({ historyData, habits }) {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '0.85rem 1rem',
-                    backgroundColor: 'rgba(13, 17, 36, 0.65)',
+                    backgroundColor: '#ffffff',
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--border-subtle)',
                     boxShadow: 'var(--shadow-xs)'
@@ -127,14 +126,14 @@ export default function CalendarView({ historyData, habits }) {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     {wasCompleted ? (
-                      <CheckCircle2 size={18} color="var(--neon-emerald)" />
+                      <CheckCircle2 size={18} color="var(--success-dark)" />
                     ) : (
                       <XCircle size={18} color="var(--text-dim)" />
                     )}
                     <span style={{ 
                       fontSize: '0.875rem', 
                       fontWeight: 600,
-                      color: wasCompleted ? '#ffffff' : 'var(--text-muted)'
+                      color: wasCompleted ? 'var(--text-main)' : 'var(--text-muted)'
                     }}>
                       {habit.name}
                     </span>

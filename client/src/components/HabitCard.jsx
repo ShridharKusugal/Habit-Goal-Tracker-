@@ -1,7 +1,6 @@
 import React from 'react';
-import { Check, Flame, Trophy, Edit2, Trash2, Calendar, Tag, Zap } from 'lucide-react';
+import { Check, Flame, Trophy, Edit2, Trash2, Calendar, Tag } from 'lucide-react';
 import { triggerConfetti } from '../utils/confetti';
-import { playCyberCompleteSound, playCyberUndoSound } from '../utils/audio';
 import Sparkline from './Sparkline';
 
 const CATEGORY_STYLES = {
@@ -27,16 +26,11 @@ export default function HabitCard({
   const handleToggle = (e) => {
     e.stopPropagation();
     if (!isCompleted) {
-      // Play high-tech synth chime
-      playCyberCompleteSound();
-      // Trigger neon laser particle explosion
+      // Trigger joyful celebration particles
       const rect = e.currentTarget.getBoundingClientRect();
       const originX = rect.left + rect.width / 2;
       const originY = rect.top + rect.height / 2;
       triggerConfetti(originX, originY);
-    } else {
-      // Play cyber rewind blip
-      playCyberUndoSound();
     }
     onToggleComplete(habit.id);
   };
@@ -44,12 +38,12 @@ export default function HabitCard({
   return (
     <div className={`habit-card ${isCompleted ? 'completed' : ''}`}>
       <div className="habit-card-left">
-        {/* Neon Quantum Checkbox Button */}
+        {/* Animated Checkbox Button */}
         <button
           className={`check-button ${isCompleted ? 'checked' : ''}`}
           onClick={handleToggle}
           aria-label={isCompleted ? `Mark ${habit.name} incomplete` : `Mark ${habit.name} completed`}
-          title={isCompleted ? "Click to reverse completion" : "Engage completion sequence"}
+          title={isCompleted ? "Click to mark incomplete" : "Click to mark completed"}
         >
           <Check size={18} strokeWidth={3} />
         </button>
@@ -62,7 +56,7 @@ export default function HabitCard({
             {/* Category Tag */}
             <span className={`badge ${categoryClass}`}>
               <Tag size={11} />
-              {habit.category.toUpperCase()}
+              {habit.category}
             </span>
 
             {/* Frequency Tag */}
@@ -71,21 +65,21 @@ export default function HabitCard({
               {habit.frequency}
             </span>
 
-            {/* Current Streak Pill with Animated Flame */}
-            <span className="streak-pill" title={`Quantum streak: ${habit.current_streak} days`}>
-              <Flame size={13} fill="#ff8400" color="#ff8400" />
-              <span>{habit.current_streak}D STREAK</span>
+            {/* Current Streak Pill with Flame */}
+            <span className="streak-pill" title={`Current streak: ${habit.current_streak} days`}>
+              <Flame size={13} fill="#ea580c" color="#ea580c" />
+              <span>{habit.current_streak}d streak</span>
             </span>
 
             {/* Longest Record Trophy */}
             {habit.longest_streak > 0 && (
               <span 
-                className="badge badge-learning" 
-                style={{ fontSize: '0.72rem' }}
-                title={`All-time record streak: ${habit.longest_streak} days`}
+                className="badge badge-general" 
+                style={{ color: '#b45309', backgroundColor: '#fffbeb', borderColor: '#fde68a', fontSize: '0.72rem' }}
+                title={`Best consistency record: ${habit.longest_streak} days`}
               >
-                <Trophy size={11} color="#ffaa00" />
-                <span>RECORD: {habit.longest_streak}D</span>
+                <Trophy size={11} color="#d97706" />
+                <span>Best: {habit.longest_streak}d</span>
               </span>
             )}
           </div>
@@ -109,7 +103,7 @@ export default function HabitCard({
         <button 
           className="btn-icon" 
           onClick={() => onEdit(habit)} 
-          title="Modify Parameters"
+          title="Edit Habit"
           aria-label="Edit Habit"
         >
           <Edit2 size={16} />
@@ -117,7 +111,7 @@ export default function HabitCard({
         <button 
           className="btn-icon" 
           onClick={() => onDelete(habit)} 
-          title="Decommission Habit"
+          title="Delete Habit"
           aria-label="Delete Habit"
           style={{ color: 'var(--danger)' }}
         >

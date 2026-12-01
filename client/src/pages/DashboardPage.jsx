@@ -83,8 +83,8 @@ export default function DashboardPage({
           value={dailyProgress.total_active}
           subtitle={`${Math.max(1, categories.length - 1)} categories active`}
           icon={Target}
-          iconBg="rgba(0, 242, 254, 0.12)"
-          iconColor="#00f2fe"
+          iconBg="#eef2ff"
+          iconColor="#4f46e5"
         />
 
         <MetricCard
@@ -92,8 +92,8 @@ export default function DashboardPage({
           value={dailyProgress.completed_today}
           subtitle={`${dailyProgress.pending} habit(s) remaining`}
           icon={CheckCircle2}
-          iconBg="rgba(16, 185, 129, 0.15)"
-          iconColor="#10b981"
+          iconBg="#ecfdf5"
+          iconColor="#059669"
           progress={completionPct}
           progressColor="success"
         />
@@ -103,8 +103,8 @@ export default function DashboardPage({
           value={dailyProgress.pending}
           subtitle="Routines left to complete"
           icon={Clock}
-          iconBg="rgba(245, 158, 11, 0.15)"
-          iconColor="#f59e0b"
+          iconBg="#fffbeb"
+          iconColor="#d97706"
         />
 
         <MetricCard
@@ -112,8 +112,8 @@ export default function DashboardPage({
           value={`${completionPct}%`}
           subtitle="Overall target pace"
           icon={TrendingUp}
-          iconBg="rgba(139, 92, 246, 0.15)"
-          iconColor="#8b5cf6"
+          iconBg="#e0f2fe"
+          iconColor="#0284c7"
           progress={completionPct}
           progressColor="primary"
         />
@@ -123,8 +123,8 @@ export default function DashboardPage({
           value={`${dailyProgress.current_overall_streak}d`}
           subtitle="Consecutive active days"
           icon={Flame}
-          iconBg="rgba(244, 63, 94, 0.15)"
-          iconColor="#f43f5e"
+          iconBg="#fff7ed"
+          iconColor="#ea580c"
           badgeText="Active 🔥"
         />
 
@@ -133,8 +133,8 @@ export default function DashboardPage({
           value={`${dailyProgress.longest_overall_streak}d`}
           subtitle="All-time personal best"
           icon={Trophy}
-          iconBg="rgba(234, 179, 8, 0.15)"
-          iconColor="#eab308"
+          iconBg="#fefce8"
+          iconColor="#ca8a04"
         />
       </div>
 

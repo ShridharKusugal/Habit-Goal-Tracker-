@@ -31,17 +31,15 @@ export default function HeroProgress({ dailyProgress, totalHabits, onOpenNewModa
     <div className="hero-progress-banner">
       <div className="hero-progress-left">
         <div className="hero-greeting-pill">
-          <Sparkles size={13} color="var(--neon-cyan)" />
-          <span>{getGreeting()}, Operative</span>
+          <Sparkles size={13} color="#4f46e5" />
+          <span>{getGreeting()}, Champion</span>
         </div>
 
         <h2 className="hero-title">
           {percentage === 100 ? (
-            <span style={{ color: 'var(--neon-emerald)', textShadow: '0 0 16px rgba(16, 185, 129, 0.45)' }}>
-              100% Daily Target Conquered!
-            </span>
+            <span style={{ color: '#059669' }}>100% Daily Target Achieved!</span>
           ) : (
-            <span>You have completed <strong style={{ color: 'var(--neon-cyan)' }}>{completed}</strong> of <strong style={{ color: '#ffffff' }}>{dailyProgress?.total_active || 0}</strong> active routines</span>
+            <span>You have completed <strong style={{ color: '#4f46e5' }}>{completed}</strong> of <strong style={{ color: '#0f172a' }}>{dailyProgress?.total_active || 0}</strong> habits today</span>
           )}
         </h2>
 
@@ -50,21 +48,21 @@ export default function HeroProgress({ dailyProgress, totalHabits, onOpenNewModa
         <div className="hero-stats-row">
           <div className="hero-stat-chip">
             <span className="hero-stat-chip-label">Active Streak</span>
-            <span className="hero-stat-chip-val" style={{ color: 'var(--neon-amber)' }}>
-              <Flame size={14} fill="var(--neon-amber)" /> {streak} Days
+            <span className="hero-stat-chip-val" style={{ color: '#ea580c' }}>
+              <Flame size={14} fill="#ea580c" /> {streak} Days
             </span>
           </div>
 
           <div className="hero-stat-chip">
             <span className="hero-stat-chip-label">Pending</span>
-            <span className="hero-stat-chip-val" style={{ color: 'var(--neon-cyan)' }}>
+            <span className="hero-stat-chip-val" style={{ color: '#d97706' }}>
               {pending} Routines Left
             </span>
           </div>
 
           <div className="hero-stat-chip">
             <span className="hero-stat-chip-label">Daily Target</span>
-            <span className="hero-stat-chip-val" style={{ color: 'var(--neon-emerald)' }}>
+            <span className="hero-stat-chip-val" style={{ color: '#059669' }}>
               {percentage}% Complete
             </span>
           </div>
@@ -80,7 +78,7 @@ export default function HeroProgress({ dailyProgress, totalHabits, onOpenNewModa
             cy="50"
             r={radius}
             fill="transparent"
-            stroke="rgba(255, 255, 255, 0.08)"
+            stroke="#f1f5f9"
             strokeWidth="8"
           />
           {/* Progress stroke */}
@@ -101,7 +99,7 @@ export default function HeroProgress({ dailyProgress, totalHabits, onOpenNewModa
           />
           <defs>
             <linearGradient id="heroGaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00f2fe" />
+              <stop offset="0%" stopColor="#4f46e5" />
               <stop offset="100%" stopColor="#10b981" />
             </linearGradient>
           </defs>
@@ -109,7 +107,7 @@ export default function HeroProgress({ dailyProgress, totalHabits, onOpenNewModa
 
         <div className="gauge-label-box">
           <span className="gauge-percentage">{percentage}%</span>
-          <span className="gauge-sub">SYNCED</span>
+          <span className="gauge-sub">DONE</span>
         </div>
       </div>
     </div>
