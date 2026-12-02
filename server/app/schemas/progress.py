@@ -77,3 +77,18 @@ class HistoryResponse(BaseModel):
     days: List[CalendarDayHistory]
     total_completions_in_period: int
 
+
+class RecentActivityItem(BaseModel):
+    id: str
+    event_type: str  # "completed", "created", "missed"
+    habit_id: int
+    habit_name: str
+    category: str
+    timestamp: datetime
+    date: str
+    description: str
+
+
+class RecentActivityResponse(BaseModel):
+    events: List[RecentActivityItem]
+

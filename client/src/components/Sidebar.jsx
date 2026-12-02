@@ -1,60 +1,67 @@
 import React from 'react';
-import { 
-  LayoutDashboard, 
-  CheckSquare, 
-  Calendar, 
-  TrendingUp, 
-  Plus, 
-  Flame, 
-  Sparkles,
+import {
+  LayoutDashboard,
+  ListChecks,
+  ChartNoAxesCombined,
+  CalendarDays,
+  Settings,
+  Plus,
+  Check,
   X,
-  Target
 } from 'lucide-react';
 
-export default function Sidebar({ 
-  currentTab, 
-  setCurrentTab, 
-  onOpenNewModal, 
-  dailyProgress, 
-  isOpen, 
-  onClose 
+export default function Sidebar({
+  currentTab,
+  setCurrentTab,
+  onOpenNewModal,
+  dailyProgress,
+  isOpen,
+  onClose,
+  collapsed,
 }) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'habits', label: 'My Habits', icon: CheckSquare },
-    { id: 'calendar', label: 'Calendar & History', icon: Calendar },
-    { id: 'analytics', label: 'Analytics & Streaks', icon: TrendingUp },
+    { id: 'habits', label: 'My Habits', icon: ListChecks },
+    { id: 'analytics', label: 'Insights', icon: ChartNoAxesCombined },
+    { id: 'calendar', label: 'Calendar', icon: CalendarDays },
+    { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
-  const completionPct = dailyProgress?.completion_percentage || 0;
+  const completionPct = Math.round(dailyProgress?.completion_percentage || 0);
+  const completedCount = dailyProgress?.completed_today || 0;
+  const remainingCount = dailyProgress?.pending || 0;
 
   return (
     <>
-      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      <div
+        className={`sidebar-backdrop ${isOpen ? 'open' : ''}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <aside className={`sidebar ${isOpen ? 'open' : ''}`} aria-label="Main navigation">
         <div className="sidebar-header">
           <div className="brand-icon-wrapper">
-            <Flame size={22} fill="#ffffff" />
+            <Check size={18} strokeWidth={2.75} />
           </div>
-          <div className="brand-text">
-            <h1>
-              HabitFlow
-              <span className="brand-badge">SaaS</span>
-            </h1>
-            <span>Daily Goal & Streak Engine</span>
-          </div>
+          {!collapsed && (
+            <div className="brand-text">
+              <h1>HabitFlow</h1>
+              <span>Build Habits. Reach Goals.</span>
+            </div>
+          )}
           {isOpen && (
-            <button 
-              className="btn-icon" 
-              onClick={onClose} 
+            <button
+              type="button"
+              className="btn-icon"
+              onClick={onClose}
               style={{ marginLeft: 'auto' }}
               aria-label="Close sidebar"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           )}
         </div>
 
-        {/* Navigation Links */}
         <nav className="sidebar-nav">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -62,57 +69,53 @@ export default function Sidebar({
             return (
               <button
                 key={item.id}
+                type="button"
                 className={`nav-link ${isActive ? 'active' : ''}`}
+                title={collapsed ? item.label : undefined}
                 onClick={() => {
                   setCurrentTab(item.id);
                   if (isOpen && onClose) onClose();
                 }}
               >
-                <Icon size={19} />
-                <span>{item.label}</span>
+                <Icon size={18} />
+                {!collapsed && <span>{item.label}</span>}
               </button>
             );
           })}
         </nav>
 
-        {/* Bottom CTA Widget */}
         <div className="sidebar-cta">
-          <div className="sidebar-progress-widget">
-            <div className="progress-widget-header">
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                <Sparkles size={14} color="var(--primary)" /> Daily Goal
-              </span>
-              <span className="progress-widget-rate">{completionPct}%</span>
+          {!collapsed && (
+            <div className="sidebar-progress-card">
+              <div className="progress-widget-header">
+                <span>Daily Goal</span>
+                <span className="progress-widget-rate">{completionPct}%</span>
+              </div>
+              <div className="progress-bar-container">
+                <div
+                  className="progress-bar-fill success"
+                  style={{ width: `${completionPct}%` }}
+                />
+              </div>
+              <div className="progress-widget-meta">
+                <span>{completedCount} completed</span>
+                <span>{remainingCount} remaining</span>
+              </div>
             </div>
-            <div className="progress-bar-container">
-              <div 
-                className="progress-bar-fill success" 
-                style={{ width: `${completionPct}%` }}
-              />
-            </div>
-            <div style={{ 
-              marginTop: '0.6rem', 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              fontSize: '0.75rem', 
-              color: 'var(--text-muted)',
-              fontWeight: 500
-            }}>
-              <span>{dailyProgress?.completed_today || 0} done</span>
-              <span>{dailyProgress?.pending || 0} left</span>
-            </div>
-          </div>
+          )}
 
-          <button 
-            className="btn btn-primary" 
-            style={{ width: '100%' }}
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ width: collapsed ? '44px' : '100%', padding: collapsed ? '10px' : undefined }}
+            title="Add Habit"
             onClick={() => {
               onOpenNewModal();
               if (isOpen && onClose) onClose();
             }}
           >
-            <Plus size={18} />
-            <span>Create New Habit</span>
+            <Plus size={17} />
+            {!collapsed && <span>Add Habit</span>}
           </button>
         </div>
       </aside>

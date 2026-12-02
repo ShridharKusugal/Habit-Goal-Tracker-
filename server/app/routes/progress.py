@@ -7,6 +7,7 @@ from app.schemas.progress import (
     WeeklyProgressResponse,
     StreakStatsResponse,
     HistoryResponse,
+    RecentActivityResponse,
 )
 from app.services import progress_service
 
@@ -57,3 +58,13 @@ def get_completion_history(
         start_date_str=start_date,
         end_date_str=end_date,
     )
+
+
+@router.get("/recent-activity", response_model=RecentActivityResponse)
+def get_recent_activity(
+    limit: Annotated[int, Query(ge=1, le=50, description="Maximum number of activity events")] = 12,
+    reference_date: Annotated[Optional[str], Query(description="Reference date in YYYY-MM-DD format")] = None,
+    db: Session = Depends(get_db),
+):
+    """Retrieve chronological habit activity events derived from stored records."""
+    return progress_service.get_recent_activity(db, limit=limit, reference_date_str=reference_date)

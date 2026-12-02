@@ -1,238 +1,180 @@
-import React, { useEffect } from 'react';
-import { 
-  CheckCircle2, 
-  Clock, 
-  Flame, 
-  Trophy, 
-  TrendingUp, 
-  Target, 
-  Plus, 
-  Sparkles,
+import React from 'react';
+import {
+  Flame,
+  Award,
+  CircleCheck,
+  CalendarCheck2,
+  Plus,
+  ArrowRight,
   Inbox,
-  Download,
-  Filter
 } from 'lucide-react';
-import MetricCard from '../components/MetricCard';
-import HabitCard from '../components/HabitCard';
-import WeeklyChart from '../components/WeeklyChart';
 import HeroProgress from '../components/HeroProgress';
-import { triggerConfetti } from '../utils/confetti';
+import MetricCard from '../components/MetricCard';
+import WeeklyChart from '../components/WeeklyChart';
+import ActivityWidget from '../components/ActivityWidget';
+import HabitCard from '../components/HabitCard';
+import RecentActivity from '../components/RecentActivity';
 
 export default function DashboardPage({
   habits,
   filteredHabits,
   dailyProgress,
   weeklyProgress,
+  historyData,
+  recentActivity,
+  totalCheckIns,
+  userName,
+  targetDate,
+  setTargetDate,
+  chartRange,
+  setChartRange,
   onToggleComplete,
   onOpenNewModal,
   onEditHabit,
+  onToggleArchive,
   onDeleteHabit,
-  selectedCategory,
-  setSelectedCategory,
-  categories,
-  statusFilter,
-  setStatusFilter,
+  onNavigate,
 }) {
-  const completionPct = dailyProgress?.completion_percentage || 0;
-  const isAllCompleted = habits.length > 0 && dailyProgress?.pending === 0;
+  const completionPct = Math.round(dailyProgress?.completion_percentage || 0);
+  const completedToday = dailyProgress?.completed_today || 0;
+  const totalActive = dailyProgress?.total_active || 0;
+  const currentStreak = dailyProgress?.current_overall_streak || 0;
+  const longestStreak = dailyProgress?.longest_overall_streak || 0;
 
-  // Trigger celebration when all daily goals are reached
-  useEffect(() => {
-    if (isAllCompleted) {
-      triggerConfetti(window.innerWidth / 2, window.innerHeight / 3);
-    }
-  }, [isAllCompleted]);
-
-  // Export report to CSV
-  const handleExportCSV = () => {
-    const headers = ['ID', 'Name', 'Category', 'Frequency', 'Current Streak', 'Longest Streak', 'Total Completions', 'Completed Today'];
-    const rows = habits.map(h => [
-      h.id,
-      `"${h.name.replace(/"/g, '""')}"`,
-      h.category,
-      h.frequency,
-      h.current_streak,
-      h.longest_streak,
-      h.total_completions,
-      h.is_completed_today ? 'Yes' : 'No'
-    ]);
-
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `habitflow_report_${new Date().toISOString().split('T')[0]}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  // Prioritize active pending habits first in Dashboard preview
+  const previewHabits = [...filteredHabits]
+    .sort((a, b) => Number(a.is_completed_today) - Number(b.is_completed_today))
+    .slice(0, 5);
 
   return (
     <div>
-      {/* Hero "Daily Momentum" Central Progress Banner */}
-      <HeroProgress 
-        dailyProgress={dailyProgress} 
-        totalHabits={habits.length}
-        onOpenNewModal={onOpenNewModal}
+      {/* Welcome & Date Selector */}
+      <HeroProgress
+        userName={userName}
+        targetDate={targetDate}
+        setTargetDate={setTargetDate}
       />
 
-      {/* KPI Metric Cards (Clean 6-Column Grid) */}
-      <div className="metrics-grid">
-        <MetricCard
-          title="Active Habits"
-          value={dailyProgress.total_active}
-          subtitle={`${Math.max(1, categories.length - 1)} categories active`}
-          icon={Target}
-          iconBg="#eef2ff"
-          iconColor="#4f46e5"
-        />
-
-        <MetricCard
-          title="Completed Today"
-          value={dailyProgress.completed_today}
-          subtitle={`${dailyProgress.pending} habit(s) remaining`}
-          icon={CheckCircle2}
-          iconBg="#ecfdf5"
-          iconColor="#059669"
-          progress={completionPct}
-          progressColor="success"
-        />
-
-        <MetricCard
-          title="Pending Today"
-          value={dailyProgress.pending}
-          subtitle="Routines left to complete"
-          icon={Clock}
-          iconBg="#fffbeb"
-          iconColor="#d97706"
-        />
-
-        <MetricCard
-          title="Daily Rate"
-          value={`${completionPct}%`}
-          subtitle="Overall target pace"
-          icon={TrendingUp}
-          iconBg="#e0f2fe"
-          iconColor="#0284c7"
-          progress={completionPct}
-          progressColor="primary"
-        />
-
+      {/* 4 Balanced Metric Cards */}
+      <div className="metrics-grid-4">
         <MetricCard
           title="Current Streak"
-          value={`${dailyProgress.current_overall_streak}d`}
-          subtitle="Consecutive active days"
+          value={`${currentStreak} ${currentStreak === 1 ? 'day' : 'days'}`}
+          subtitle={completedToday > 0 ? 'Active for selected date' : 'Complete a habit to extend'}
           icon={Flame}
-          iconBg="#fff7ed"
-          iconColor="#ea580c"
-          badgeText="Active 🔥"
+          iconBg="var(--warning-bg)"
+          iconColor="var(--warning)"
         />
 
         <MetricCard
           title="Longest Streak"
-          value={`${dailyProgress.longest_overall_streak}d`}
-          subtitle="All-time personal best"
-          icon={Trophy}
-          iconBg="#fefce8"
-          iconColor="#ca8a04"
+          value={`${longestStreak} ${longestStreak === 1 ? 'day' : 'days'}`}
+          subtitle="All-time consecutive best"
+          icon={Award}
+          iconBg="var(--primary-light)"
+          iconColor="var(--primary)"
+        />
+
+        <MetricCard
+          title="Completion Rate"
+          value={`${completionPct}%`}
+          subtitle={`${completedToday} of ${totalActive} active habits`}
+          icon={CircleCheck}
+          iconBg="var(--success-bg)"
+          iconColor="var(--success)"
+        />
+
+        <MetricCard
+          title="Total Check-ins"
+          value={totalCheckIns}
+          subtitle={`Across ${habits.length} tracked ${habits.length === 1 ? 'habit' : 'habits'}`}
+          icon={CalendarCheck2}
+          iconBg="var(--primary-light)"
+          iconColor="var(--primary)"
         />
       </div>
 
-      {/* Weekly Progress Overview Bar Chart */}
-      <WeeklyChart weeklyProgress={weeklyProgress} />
-
-      {/* Habits Checklist Section */}
-      <div className="section-header" style={{ marginTop: '2.5rem' }}>
-        <div>
-          <h3 className="section-title">
-            <CheckCircle2 size={20} color="var(--primary)" />
-            <span>Today's Habits Checklist</span>
-          </h3>
-          <p className="section-subtitle">
-            Check off daily routines as you complete them to build continuous streaks
-          </p>
-        </div>
-
-        {/* Filter Controls & CSV Export */}
-        <div className="filter-bar">
-          <div className="filter-tabs">
-            <button
-              className={`filter-tab ${statusFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setStatusFilter('all')}
-            >
-              All ({habits.length})
-            </button>
-            <button
-              className={`filter-tab ${statusFilter === 'pending' ? 'active' : ''}`}
-              onClick={() => setStatusFilter('pending')}
-            >
-              Pending ({dailyProgress.pending})
-            </button>
-            <button
-              className={`filter-tab ${statusFilter === 'completed' ? 'active' : ''}`}
-              onClick={() => setStatusFilter('completed')}
-            >
-              Done ({dailyProgress.completed_today})
-            </button>
-          </div>
-
-          <select
-            className="filter-select"
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-          >
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                Category: {c}
-              </option>
-            ))}
-          </select>
-
-          <button
-            className="btn btn-secondary btn-sm"
-            onClick={handleExportCSV}
-            title="Download CSV report of habits and streaks"
-          >
-            <Download size={15} />
-            <span>Export</span>
-          </button>
-        </div>
+      {/* Weekly Progress & 35-Day Activity */}
+      <div className="dashboard-grid-2">
+        <WeeklyChart
+          weeklyProgress={weeklyProgress}
+          chartRange={chartRange}
+          setChartRange={setChartRange}
+          title="Weekly Progress"
+        />
+        <ActivityWidget historyData={historyData} targetDate={targetDate} />
       </div>
 
-      {/* Habits Cards List */}
-      {filteredHabits.length > 0 ? (
-        <div className="habits-list">
-          {filteredHabits.map((habit) => (
-            <HabitCard
-              key={habit.id}
-              habit={habit}
-              onToggleComplete={onToggleComplete}
-              onEdit={onEditHabit}
-              onDelete={onDeleteHabit}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="empty-state">
-          <div className="empty-icon-box">
-            <Inbox size={32} />
+      {/* Bottom Row: My Habits Preview + Recent Activity Timeline */}
+      <div className="dashboard-bottom-grid">
+        <section className="card">
+          <div className="section-header">
+            <div>
+              <h3 className="section-title">My Habits</h3>
+              <p className="section-subtitle">
+                {completedToday} of {totalActive} completed today
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <button
+                type="button"
+                className="link-btn"
+                onClick={() => onNavigate('habits')}
+              >
+                <span>View All</span>
+                <ArrowRight size={14} />
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={onOpenNewModal}
+              >
+                <Plus size={14} />
+                <span>Add Habit</span>
+              </button>
+            </div>
           </div>
-          <h4 className="empty-title">
-            {habits.length === 0 ? 'No habits created yet' : 'No habits match current filter'}
-          </h4>
-          <p className="empty-desc">
-            {habits.length === 0
-              ? 'Build your self-discipline and track daily goals by creating your first habit.'
-              : 'Try clearing your search query or selecting a different category filter.'}
-          </p>
-          {habits.length === 0 && (
-            <button className="btn btn-primary" onClick={onOpenNewModal}>
-              <Plus size={16} />
-              <span>Create First Habit</span>
-            </button>
+
+          {previewHabits.length > 0 ? (
+            <div className="habits-list">
+              {previewHabits.map((habit) => (
+                <HabitCard
+                  key={habit.id}
+                  habit={habit}
+                  compact
+                  onToggleComplete={onToggleComplete}
+                  onEdit={onEditHabit}
+                  onToggleArchive={onToggleArchive}
+                  onDelete={onDeleteHabit}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state" style={{ padding: '30px 16px' }}>
+              <div className="empty-icon-box">
+                <Inbox size={22} />
+              </div>
+              <h4 className="empty-title">
+                {habits.length === 0 ? 'No habits yet' : 'No habits match your search'}
+              </h4>
+              <p className="empty-desc">
+                {habits.length === 0
+                  ? 'Create your first daily habit to begin tracking streaks and consistency.'
+                  : 'Try clearing the search bar to see your habits.'}
+              </p>
+              {habits.length === 0 && (
+                <button type="button" className="btn btn-primary btn-sm" onClick={onOpenNewModal}>
+                  <Plus size={14} />
+                  <span>Add Habit</span>
+                </button>
+              )}
+            </div>
           )}
-        </div>
-      )}
+        </section>
+
+        <RecentActivity events={recentActivity} />
+      </div>
     </div>
   );
 }

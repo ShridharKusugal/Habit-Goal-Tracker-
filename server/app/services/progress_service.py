@@ -11,6 +11,8 @@ from app.schemas.progress import (
     HabitStreakItem,
     HistoryResponse,
     CalendarDayHistory,
+    RecentActivityItem,
+    RecentActivityResponse,
 )
 from app.services.streak_service import (
     calculate_habit_streaks,
@@ -231,4 +233,98 @@ def get_calendar_history(
         days=days_result,
         total_completions_in_period=total_comps,
     )
+
+
+def get_recent_activity(db: Session, limit: int = 12, reference_date_str: Optional[str] = None) -> RecentActivityResponse:
+    """Build a chronological timeline strictly from stored habit creation and completion records."""
+    ref_dt = parse_date(reference_date_str) if reference_date_str else date.today()
+    ref_iso = ref_dt.isoformat()
+    yesterday_iso = (ref_dt - timedelta(days=1)).isoformat()
+
+    habits = db.query(Habit).all()
+    habit_map = {h.id: h for h in habits}
+
+    events: List[RecentActivityItem] = []
+
+    # 1. Actual completion records
+    recent_completions = (
+        db.query(HabitCompletion)
+        .filter(HabitCompletion.completion_date <= ref_iso)
+        .order_by(HabitCompletion.completed_at.desc())
+        .limit(limit * 2)
+        .all()
+    )
+    completed_yesterday_ids = set()
+    for comp in recent_completions:
+        h = habit_map.get(comp.habit_id)
+        if not h:
+            continue
+        if comp.completion_date == yesterday_iso:
+            completed_yesterday_ids.add(h.id)
+        ts = comp.completed_at
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=datetime.now().astimezone().tzinfo)
+        events.append(
+            RecentActivityItem(
+                id=f"comp-{comp.id}",
+                event_type="completed",
+                habit_id=h.id,
+                habit_name=h.name,
+                category=h.category,
+                timestamp=ts,
+                date=comp.completion_date,
+                description=f"Completed {h.name}",
+            )
+        )
+
+    # 2. Habit creation events
+    for h in habits:
+        ts = h.created_at
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=datetime.now().astimezone().tzinfo)
+        events.append(
+            RecentActivityItem(
+                id=f"create-{h.id}",
+                event_type="created",
+                habit_id=h.id,
+                habit_name=h.name,
+                category=h.category,
+                timestamp=ts,
+                date=h.created_at.date().isoformat(),
+                description=f"Created habit {h.name}",
+            )
+        )
+
+    # 3. Missed yesterday for active habits that already existed on or before yesterday
+    for h in habits:
+        if not h.is_active:
+            continue
+        created_date_iso = h.created_at.date().isoformat()
+        if created_date_iso <= yesterday_iso and h.id not in completed_yesterday_ids:
+            # Verify against DB in case recent_completions limit didn't include yesterday
+            has_comp = db.query(HabitCompletion).filter(
+                HabitCompletion.habit_id == h.id,
+                HabitCompletion.completion_date == yesterday_iso,
+            ).first()
+            if not has_comp:
+                y_dt = datetime.combine(ref_dt - timedelta(days=1), datetime.max.time().replace(microsecond=0))
+                events.append(
+                    RecentActivityItem(
+                        id=f"missed-{h.id}-{yesterday_iso}",
+                        event_type="missed",
+                        habit_id=h.id,
+                        habit_name=h.name,
+                        category=h.category,
+                        timestamp=y_dt,
+                        date=yesterday_iso,
+                        description=f"Missed {h.name}",
+                    )
+                )
+
+    def sort_key(item: RecentActivityItem):
+        ts = item.timestamp
+        return ts.replace(tzinfo=None) if ts.tzinfo else ts
+
+    events.sort(key=sort_key, reverse=True)
+    return RecentActivityResponse(events=events[:limit])
 

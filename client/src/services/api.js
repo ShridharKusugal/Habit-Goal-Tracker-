@@ -65,8 +65,9 @@ export const habitApi = {
     return response.data;
   },
 
-  getStreakStats: async () => {
-    const response = await api.get('/progress/streaks');
+  getStreakStats: async (referenceDate = null) => {
+    const params = referenceDate ? { reference_date: referenceDate } : {};
+    const response = await api.get('/progress/streaks', { params });
     return response.data;
   },
 
@@ -77,7 +78,13 @@ export const habitApi = {
     const response = await api.get('/progress/history', { params });
     return response.data;
   },
+
+  getRecentActivity: async (limit = 12, referenceDate = null) => {
+    const params = { limit };
+    if (referenceDate) params.reference_date = referenceDate;
+    const response = await api.get('/progress/recent-activity', { params });
+    return response.data;
+  },
 };
 
 export default api;
-

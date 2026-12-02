@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, AlertCircle } from 'lucide-react';
+import { X, AlertCircle } from 'lucide-react';
 
 const PRESET_CATEGORIES = [
   'Health',
@@ -13,23 +13,23 @@ const PRESET_CATEGORIES = [
 ];
 
 const PRESET_FREQUENCIES = [
-  { value: 'daily', label: 'Every Day (Daily)' },
+  { value: 'daily', label: 'Daily' },
   { value: 'weekdays', label: 'Weekdays (Mon - Fri)' },
   { value: 'weekends', label: 'Weekends (Sat - Sun)' },
   { value: '3x-a-week', label: '3 Days a Week' },
 ];
 
-export default function HabitModal({ 
-  isOpen, 
-  onClose, 
-  onSubmit, 
-  initialData = null 
+export default function HabitModal({
+  isOpen,
+  onClose,
+  onSubmit,
+  initialData = null,
 }) {
   const isEditing = !!initialData;
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [category, setCategory] = useState('Productivity');
+  const [category, setCategory] = useState('Health');
   const [frequency, setFrequency] = useState('daily');
   const [isActive, setIsActive] = useState(true);
   const [error, setError] = useState('');
@@ -38,13 +38,13 @@ export default function HabitModal({
     if (initialData) {
       setName(initialData.name || '');
       setDescription(initialData.description || '');
-      setCategory(initialData.category || 'Productivity');
+      setCategory(initialData.category || 'Health');
       setFrequency(initialData.frequency || 'daily');
       setIsActive(initialData.is_active !== undefined ? initialData.is_active : true);
     } else {
       setName('');
       setDescription('');
-      setCategory('Productivity');
+      setCategory('Health');
       setFrequency('daily');
       setIsActive(true);
     }
@@ -60,55 +60,41 @@ export default function HabitModal({
       return;
     }
 
-    const payload = {
+    onSubmit({
       name: name.trim(),
       description: description.trim() || null,
       category: category.trim() || 'General',
       frequency: frequency.trim() || 'daily',
       is_active: isActive,
-    };
-
-    onSubmit(payload);
+    });
   };
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: 'var(--radius-sm)',
-              backgroundColor: 'var(--primary-subtle)',
-              color: 'var(--primary)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <Sparkles size={18} />
-            </div>
-            <h3>{isEditing ? 'Edit Habit' : 'Create New Habit'}</h3>
-          </div>
-          <button className="btn-icon" onClick={onClose} aria-label="Close modal">
-            <X size={20} />
+          <h3 id="habit-modal-title">{isEditing ? 'Edit Habit' : 'Add Habit'}</h3>
+          <button type="button" className="btn-icon" onClick={onClose} aria-label="Close modal">
+            <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
             {error && (
-              <div style={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: '0.5rem', 
-                padding: '0.65rem 0.95rem', 
-                borderRadius: 'var(--radius-md)', 
-                backgroundColor: 'var(--danger-subtle)', 
-                color: 'var(--danger)',
-                border: '1px solid var(--danger-border)',
-                fontSize: '0.85rem'
-              }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '9px 12px',
+                  borderRadius: '8px',
+                  backgroundColor: 'var(--danger-bg)',
+                  color: 'var(--danger)',
+                  border: '1px solid var(--danger-border)',
+                  fontSize: '13px',
+                }}
+              >
                 <AlertCircle size={16} />
                 <span>{error}</span>
               </div>
@@ -116,13 +102,13 @@ export default function HabitModal({
 
             <div className="form-group">
               <label className="form-label" htmlFor="habit-name">
-                Habit Title <span style={{ color: 'var(--danger)' }}>*</span>
+                Habit Name <span style={{ color: 'var(--danger)' }}>*</span>
               </label>
               <input
                 id="habit-name"
                 type="text"
                 className="form-input"
-                placeholder="e.g. 30-Minute Brisk Walk, Read 20 Pages, Daily Meditation"
+                placeholder="e.g. Morning Run, Read 20 Pages"
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
@@ -135,18 +121,18 @@ export default function HabitModal({
 
             <div className="form-group">
               <label className="form-label" htmlFor="habit-desc">
-                Description (Optional)
+                Description
               </label>
               <textarea
                 id="habit-desc"
                 className="form-textarea"
-                placeholder="Specify your motivation, triggers, or ideal time of day..."
+                placeholder="Optional note about your goal or routine..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="form-group">
                 <label className="form-label" htmlFor="habit-category">
                   Category
@@ -185,16 +171,16 @@ export default function HabitModal({
             </div>
 
             {isEditing && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <input
                   type="checkbox"
                   id="habit-active"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  style={{ width: '18px', height: '18px', accentColor: 'var(--primary)', cursor: 'pointer' }}
+                  style={{ width: '16px', height: '16px', accentColor: 'var(--primary)', cursor: 'pointer' }}
                 />
                 <label htmlFor="habit-active" className="form-label" style={{ cursor: 'pointer', margin: 0 }}>
-                  Active Habit (shows in today's active tracking checklist)
+                  Active habit (included in daily tracking)
                 </label>
               </div>
             )}

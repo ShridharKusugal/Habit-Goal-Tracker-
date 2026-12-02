@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useHabits } from './hooks/useHabits';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -8,6 +8,7 @@ import DashboardPage from './pages/DashboardPage';
 import HabitsPage from './pages/HabitsPage';
 import CalendarPage from './pages/CalendarPage';
 import AnalyticsPage from './pages/AnalyticsPage';
+import SettingsPage from './pages/SettingsPage';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 
 export default function App() {
@@ -22,10 +23,41 @@ export default function App() {
   const initialParams = getUrlParams();
   const [currentTab, setCurrentTabState] = useState(initialParams.tab);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-  // Modal State
+  // User Preferences (Light theme by default)
+  const [userName, setUserName] = useState(() => localStorage.getItem('hf_user_name') || 'Shridhar');
+  const [theme, setTheme] = useState(() => localStorage.getItem('hf_theme_mode') || 'light');
+  const [remindersEnabled, setRemindersEnabled] = useState(() => {
+    const val = localStorage.getItem('hf_reminders');
+    return val === null ? true : val === 'true';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('hf_user_name', userName);
+  }, [userName]);
+
+  useEffect(() => {
+    localStorage.setItem('hf_theme_mode', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    localStorage.setItem('hf_reminders', String(remindersEnabled));
+  }, [remindersEnabled]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      setCurrentTabState(params.get('tab') || 'dashboard');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const [isModalOpen, setIsModalOpen] = useState(initialParams.modal);
   const [editingHabit, setEditingHabit] = useState(null);
+  const [deletingHabit, setDeletingHabit] = useState(null);
 
   const setCurrentTab = (tab) => {
     setCurrentTabState(tab);
@@ -34,16 +66,25 @@ export default function App() {
     window.history.pushState({}, '', url.toString());
   };
 
-  // Delete Confirmation State
-  const [deletingHabit, setDeletingHabit] = useState(null);
+  const handleToggleSidebar = () => {
+    if (window.innerWidth <= 960) {
+      setSidebarOpen((prev) => !prev);
+    } else {
+      setSidebarCollapsed((prev) => !prev);
+    }
+  };
 
   const {
     habits,
     filteredHabits,
     dailyProgress,
     weeklyProgress,
+    insightsWeeklyProgress,
+    monthlyProgress,
     streakStats,
     historyData,
+    recentActivity,
+    totalCheckIns,
     loading,
     error,
     toast,
@@ -56,14 +97,16 @@ export default function App() {
     setStatusFilter,
     targetDate,
     setTargetDate,
+    chartRange,
+    setChartRange,
     toggleHabitCompletion,
     addHabit,
     editHabit,
     removeHabit,
     refreshAll,
+    showToast,
   } = useHabits();
 
-  // Handlers for modal
   const handleOpenNewModal = () => {
     setEditingHabit(null);
     setIsModalOpen(true);
@@ -72,6 +115,10 @@ export default function App() {
   const handleOpenEditModal = (habit) => {
     setEditingHabit(habit);
     setIsModalOpen(true);
+  };
+
+  const handleToggleArchive = async (habit) => {
+    await editHabit(habit.id, { is_active: !habit.is_active });
   };
 
   const handleModalSubmit = async (formData) => {
@@ -92,8 +139,7 @@ export default function App() {
   };
 
   return (
-    <div className="app-container">
-      {/* Sidebar Navigation */}
+    <div className={`app-container ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
       <Sidebar
         currentTab={currentTab}
         setCurrentTab={setCurrentTab}
@@ -101,38 +147,45 @@ export default function App() {
         dailyProgress={dailyProgress}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        collapsed={sidebarCollapsed}
       />
 
-      {/* Main Wrapper */}
       <div className="main-wrapper">
         <Header
-          onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+          onToggleSidebar={handleToggleSidebar}
+          sidebarCollapsed={sidebarCollapsed}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           onOpenNewModal={handleOpenNewModal}
-          targetDate={targetDate}
-          setTargetDate={setTargetDate}
+          userName={userName}
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          remindersEnabled={remindersEnabled}
+          dailyProgress={dailyProgress}
+          habits={habits}
+          onNavigate={setCurrentTab}
         />
 
-        {/* Global Error Banner */}
         {error && (
-          <div style={{
-            margin: '1.5rem 2rem 0',
-            padding: '1rem 1.25rem',
-            backgroundColor: 'var(--danger-subtle)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
-            borderRadius: 'var(--radius-md)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            color: 'var(--danger)'
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <AlertCircle size={20} />
-              <span style={{ fontSize: '0.9rem', fontWeight: 500 }}>{error}</span>
+          <div
+            style={{
+              margin: '18px 28px 0',
+              padding: '12px 16px',
+              backgroundColor: 'var(--danger-bg)',
+              border: '1px solid var(--danger-border)',
+              borderRadius: '10px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              color: 'var(--danger)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <AlertCircle size={18} />
+              <span style={{ fontSize: '13.5px', fontWeight: 500 }}>{error}</span>
             </div>
-            <button className="btn btn-secondary btn-sm" onClick={refreshAll}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={refreshAll}>
               <RefreshCw size={14} />
               <span>Retry</span>
             </button>
@@ -141,10 +194,17 @@ export default function App() {
 
         <main className="content-body">
           {loading && habits.length === 0 ? (
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '300px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', color: 'var(--text-muted)' }}>
-                <RefreshCw size={28} className="animate-spin" />
-                <span>Loading HabitFlow...</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div className="skeleton" style={{ height: '56px', width: '320px' }} />
+              <div className="metrics-grid-4">
+                <div className="skeleton" style={{ height: '110px' }} />
+                <div className="skeleton" style={{ height: '110px' }} />
+                <div className="skeleton" style={{ height: '110px' }} />
+                <div className="skeleton" style={{ height: '110px' }} />
+              </div>
+              <div className="dashboard-grid-2">
+                <div className="skeleton" style={{ height: '260px' }} />
+                <div className="skeleton" style={{ height: '260px' }} />
               </div>
             </div>
           ) : (
@@ -155,10 +215,35 @@ export default function App() {
                   filteredHabits={filteredHabits}
                   dailyProgress={dailyProgress}
                   weeklyProgress={weeklyProgress}
+                  historyData={historyData}
+                  recentActivity={recentActivity}
+                  totalCheckIns={totalCheckIns}
+                  userName={userName}
+                  targetDate={targetDate}
+                  setTargetDate={setTargetDate}
+                  chartRange={chartRange}
+                  setChartRange={setChartRange}
                   onToggleComplete={toggleHabitCompletion}
                   onOpenNewModal={handleOpenNewModal}
                   onEditHabit={handleOpenEditModal}
+                  onToggleArchive={handleToggleArchive}
                   onDeleteHabit={(habit) => setDeletingHabit(habit)}
+                  onNavigate={setCurrentTab}
+                />
+              )}
+
+              {currentTab === 'habits' && (
+                <HabitsPage
+                  habits={habits}
+                  filteredHabits={filteredHabits}
+                  dailyProgress={dailyProgress}
+                  onToggleComplete={toggleHabitCompletion}
+                  onOpenNewModal={handleOpenNewModal}
+                  onEditHabit={handleOpenEditModal}
+                  onToggleArchive={handleToggleArchive}
+                  onDeleteHabit={(habit) => setDeletingHabit(habit)}
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
                   selectedCategory={selectedCategory}
                   setSelectedCategory={setSelectedCategory}
                   categories={categories}
@@ -167,34 +252,33 @@ export default function App() {
                 />
               )}
 
-              {currentTab === 'habits' && (
-                <HabitsPage
-                  habits={habits}
-                  filteredHabits={filteredHabits}
-                  onToggleComplete={toggleHabitCompletion}
-                  onOpenNewModal={handleOpenNewModal}
-                  onEditHabit={handleOpenEditModal}
-                  onDeleteHabit={(habit) => setDeletingHabit(habit)}
-                  searchQuery={searchQuery}
-                  setSearchQuery={setSearchQuery}
-                  selectedCategory={selectedCategory}
-                  setSelectedCategory={setSelectedCategory}
-                  categories={categories}
-                />
-              )}
-
               {currentTab === 'calendar' && (
                 <CalendarPage
                   historyData={historyData}
                   habits={habits}
-                  onToggleComplete={toggleHabitCompletion}
+                  targetDate={targetDate}
                 />
               )}
 
               {currentTab === 'analytics' && (
                 <AnalyticsPage
                   streakStats={streakStats}
+                  weeklyProgress={insightsWeeklyProgress || weeklyProgress}
+                  monthlyProgress={monthlyProgress}
+                  totalCheckIns={totalCheckIns}
+                />
+              )}
+
+              {currentTab === 'settings' && (
+                <SettingsPage
+                  userName={userName}
+                  setUserName={setUserName}
+                  theme={theme}
+                  setTheme={setTheme}
+                  remindersEnabled={remindersEnabled}
+                  setRemindersEnabled={setRemindersEnabled}
                   habits={habits}
+                  showToast={showToast}
                 />
               )}
             </>
@@ -202,7 +286,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* Add / Edit Habit Modal */}
       <HabitModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -210,26 +293,25 @@ export default function App() {
         initialData={editingHabit}
       />
 
-      {/* Delete Confirmation Modal */}
       {deletingHabit && (
         <div className="modal-backdrop" onClick={() => setDeletingHabit(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '440px' }}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '420px' }} role="dialog" aria-modal="true">
             <div className="modal-header">
-              <h3 style={{ color: 'var(--danger)' }}>Confirm Habit Deletion</h3>
+              <h3 style={{ color: 'var(--danger)' }}>Delete Habit</h3>
             </div>
             <div className="modal-body">
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+              <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
                 Are you sure you want to delete <strong style={{ color: 'var(--text-main)' }}>"{deletingHabit.name}"</strong>?
               </p>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginTop: '0.5rem' }}>
-                This will also permanently remove all its historical completion records and streak metrics. This action cannot be undone.
+              <p style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>
+                This will permanently remove its completion history and streak records.
               </p>
             </div>
             <div className="modal-footer">
-              <button className="btn btn-secondary" onClick={() => setDeletingHabit(null)}>
+              <button type="button" className="btn btn-secondary" onClick={() => setDeletingHabit(null)}>
                 Cancel
               </button>
-              <button className="btn btn-danger" onClick={handleConfirmDelete}>
+              <button type="button" className="btn btn-danger" onClick={handleConfirmDelete}>
                 Delete Habit
               </button>
             </div>
@@ -237,7 +319,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Toast Notifications */}
       <Toast toast={toast} />
     </div>
   );
